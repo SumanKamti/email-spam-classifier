@@ -171,7 +171,7 @@
     {% if label %}
     <div class="result-box">
       <span class="badge {{ 'spam' if label=='SPAM' else 'ham' }}">{{ label }}</span>
-      <div class="confidence">Confidence: {{ probability }}</div>
+      <div class="confidence">Spam probability: {{ "%.1f"|format(probability * 100) }}%</div>
     </div>
     {% endif %}
 

@@ -6,6 +6,7 @@ COPY requirements.txt .
 RUN pip install --upgrade pip
 RUN pip install --prefer-binary -r requirements.txt
 
-COPY . .
+COPY app/ app/
+COPY models/ models/
 
 CMD ["gunicorn", "app.app:app", "--bind", "0.0.0.0:10000"]

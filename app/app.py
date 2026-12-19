@@ -68,8 +68,8 @@ def index():
 @app.route("/predict", methods=["POST"])
 def predict_api():
     data = request.get_json(silent=True) or {}
-    text = data.get("text", "")
-    if not text.strip():
+    text = data.get("text") if isinstance(data, dict) else None
+    if not isinstance(text, str) or not text.strip():
         return jsonify({"error": "No text provided"}), 400
 
     X = vectorizer.transform([preprocess(text)])
@@ -85,4 +85,4 @@ def predict_api():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8000, debug=True)
+    app.run(port=8000)
